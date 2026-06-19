@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>명언 모음 | Famous Quotes</title>
+    <style>
+        :root {
+            --bg: #f5f5f7;
+            --surface: rgba(255, 255, 255, 0.72);
+            --surface-hover: rgba(255, 255, 255, 0.9);
+            --border: rgba(0, 0, 0, 0.08);
+            --text-primary: #1d1d1f;
+            --text-secondary: #6e6e73;
+            --text-tertiary: #aeaeb2;
+            --accent: #0071e3;
+            --accent-hover: #0077ed;
+            --tag-bg: rgba(0, 113, 227, 0.08);
+            --tag-text: #0071e3;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.12);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #000;
+                --surface: rgba(28, 28, 30, 0.85);
+                --surface-hover: rgba(44, 44, 46, 0.9);
+                --border: rgba(255, 255, 255, 0.08);
+                --text-primary: #f5f5f7;
+                --text-secondary: #98989d;
+                --text-tertiary: #48484a;
+                --accent: #2997ff;
+                --accent-hover: #47a8ff;
+                --tag-bg: rgba(41, 151, 255, 0.12);
+                --tag-text: #2997ff;
+                --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+                --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.5);
+                --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.6);
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+                         'SF Pro Text', 'Helvetica Neue', 'Malgun Gothic',
+                         'Apple SD Gothic Neo', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background 0.3s;
+        }
+
+        /* ── Header ── */
+        header {
+            text-align: center;
+            padding: 72px 24px 40px;
+        }
+
+        header .eyebrow {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.0625rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* ── Filter Pills ── */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 24px 32px;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar button {
+            padding: 7px 18px;
+            border-radius: 980px;
+            border: none;
+            background: var(--surface);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            font-family: inherit;
+        }
+
+        .filter-bar button:hover {
+            background: var(--surface-hover);
+            color: var(--text-primary);
+        }
+
+        .filter-bar button.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 14px rgba(0, 113, 227, 0.35);
+        }
+
+        /* ── View Toggle ── */
+        .view-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 36px;
+        }
+
+        .toggle-group {
+            display: flex;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 3px;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .toggle-group button {
+            padding: 6px 20px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .toggle-group button.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* ── Card View ── */
+        #cardView {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        .quote-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 56px 52px;
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            box-shadow: var(--shadow-lg);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            position: relative;
+        }
+
+        .quote-card.fade {
+            opacity: 0;
+            transform: translateY(12px) scale(0.99);
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            border-radius: 980px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+
+        .quote-ko {
+            font-size: clamp(1.2rem, 3vw, 1.625rem);
+            font-weight: 500;
+            line-height: 1.65;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .quote-en {
+            font-size: 0.9375rem;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            font-style: italic;
+            font-weight: 400;
+            margin-bottom: 36px;
+        }
+
+        .author-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent) 0%, #34aadc 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .author-info strong {
+            display: block;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .author-info span {
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+        }
+
+        /* ── Navigation ── */
+        .card-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 28px;
+        }
+
+        .nav-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            font-family: inherit;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 14px rgba(0, 113, 227, 0.35);
+            transform: scale(1.06);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.96);
+        }
+
+        .counter {
+            font-size: 0.8125rem;
+            color: var(--text-tertiary);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+        }
+
+        /* ── List View ── */
+        #listView {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+            display: none;
+        }
+
+        #listView.visible {
+            display: block;
+        }
+
+        .list-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 28px 32px;
+            margin-bottom: 12px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+            cursor: default;
+        }
+
+        .list-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .list-item .list-ko {
+            font-size: 1.0625rem;
+            font-weight: 500;
+            line-height: 1.65;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .list-item .list-en {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .list-item-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .list-item-footer .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            border-radius: 980px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .list-item-footer .author {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        @media (max-width: 600px) {
+            .quote-card { padding: 36px 28px; }
+            .filter-bar { gap: 6px; }
+            .filter-bar button { padding: 6px 14px; font-size: 0.8125rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="eyebrow">Famous Quotes</div>
+    <h1>오늘의 명언</h1>
+    <p>세상을 바꾼 생각들, 두 언어로 만나다</p>
+</header>
+
+<div class="filter-bar" id="filterBar">
+    <button class="active" data-filter="all">전체</button>
+    <button data-filter="삶">삶</button>
+    <button data-filter="성공">성공</button>
+    <button data-filter="사랑">사랑</button>
+    <button data-filter="지혜">지혜</button>
+    <button data-filter="용기">용기</button>
+</div>
+
+<div class="view-toggle">
+    <div class="toggle-group">
+        <button class="active" data-view="card">카드</button>
+        <button data-view="list">목록</button>
+    </div>
+</div>
+
+<!-- Card View -->
+<div id="cardView">
+    <div class="quote-card" id="quoteCard">
+        <div class="category-badge" id="categoryBadge"></div>
+        <div class="quote-ko" id="quoteKo"></div>
+        <div class="quote-en" id="quoteEn"></div>
+        <div class="author-row">
+            <div class="author-avatar" id="authorAvatar"></div>
+            <div class="author-info">
+                <strong id="authorKo"></strong>
+                <span id="authorEn"></span>
+            </div>
+        </div>
+    </div>
+    <div class="card-nav">
+        <button class="nav-btn" id="prevBtn" title="이전 (←)">←</button>
+        <span class="counter" id="counter"></span>
+        <button class="nav-btn" id="nextBtn" title="다음 (→)">→</button>
+    </div>
+</div>
+
+<!-- List View -->
+<div id="listView"></div>
+
+<script>
+const quotes = [
+    { ko:"삶이 있는 한 희망은 있다.", en:"Where there is life, there is hope.", authorKo:"키케로", authorEn:"Cicero", category:"삶" },
+    { ko:"산다는 것, 그것은 충분히 행복한 일이다.", en:"To live is in itself a happiness.", authorKo:"키에르케고르", authorEn:"Kierkegaard", category:"삶" },
+    { ko:"인생은 짧고 예술은 길다.", en:"Life is short, art is long.", authorKo:"히포크라테스", authorEn:"Hippocrates", category:"삶" },
+    { ko:"오늘 할 수 있는 일을 내일로 미루지 마라.", en:"Never put off till tomorrow what you can do today.", authorKo:"벤자민 프랭클린", authorEn:"Benjamin Franklin", category:"삶" },
+    { ko:"행복은 습관이다. 그것을 몸에 지녀라.", en:"Happiness is a habit. Cultivate it.", authorKo:"엘버트 허버드", authorEn:"Elbert Hubbard", category:"삶" },
+    { ko:"천 리 길도 한 걸음부터.", en:"A journey of a thousand miles begins with a single step.", authorKo:"노자", authorEn:"Lao Tzu", category:"지혜" },
+    { ko:"아는 것이 힘이다.", en:"Knowledge is power.", authorKo:"프랜시스 베이컨", authorEn:"Francis Bacon", category:"지혜" },
+    { ko:"나는 생각한다, 고로 존재한다.", en:"I think, therefore I am.", authorKo:"르네 데카르트", authorEn:"René Descartes", category:"지혜" },
+    { ko:"배움에는 왕도가 없다.", en:"There is no royal road to learning.", authorKo:"유클리드", authorEn:"Euclid", category:"지혜" },
+    { ko:"검토되지 않은 삶은 살 가치가 없다.", en:"The unexamined life is not worth living.", authorKo:"소크라테스", authorEn:"Socrates", category:"지혜" },
+    { ko:"상상력은 지식보다 더 중요하다.", en:"Imagination is more important than knowledge.", authorKo:"알베르트 아인슈타인", authorEn:"Albert Einstein", category:"지혜" },
+    { ko:"실패는 성공의 어머니이다.", en:"Failure is the mother of success.", authorKo:"속담", authorEn:"Proverb", category:"성공" },
+    { ko:"성공의 비결은 단 한 가지, 잘할 수 있는 일에 광적으로 집중하는 것이다.", en:"The secret of success is to do the common thing uncommonly well.", authorKo:"존 D. 록펠러", authorEn:"John D. Rockefeller", category:"성공" },
+    { ko:"성공은 최종적인 것이 아니며, 실패는 치명적인 것이 아니다. 중요한 것은 계속하는 용기이다.", en:"Success is not final, failure is not fatal: it is the courage to continue that counts.", authorKo:"윈스턴 처칠", authorEn:"Winston Churchill", category:"성공" },
+    { ko:"위대한 일을 하는 유일한 방법은 당신이 하는 일을 사랑하는 것이다.", en:"The only way to do great work is to love what you do.", authorKo:"스티브 잡스", authorEn:"Steve Jobs", category:"성공" },
+    { ko:"미래를 예측하는 가장 좋은 방법은 미래를 만드는 것이다.", en:"The best way to predict the future is to create it.", authorKo:"에이브러햄 링컨", authorEn:"Abraham Lincoln", category:"성공" },
+    { ko:"사랑은 모든 것을 이긴다.", en:"Love conquers all.", authorKo:"베르길리우스", authorEn:"Virgil", category:"사랑" },
+    { ko:"사랑받는 것보다 사랑하는 것이 더 낫다.", en:"It is better to love than to be loved.", authorKo:"성 프란체스코", authorEn:"St. Francis of Assisi", category:"사랑" },
+    { ko:"진정한 사랑의 길은 결코 순탄하지 않았다.", en:"The course of true love never did run smooth.", authorKo:"윌리엄 셰익스피어", authorEn:"William Shakespeare", category:"사랑" },
+    { ko:"세상에서 가장 좋은 것은 보이거나 만질 수 없다. 마음으로 느껴야 한다.", en:"The best and most beautiful things cannot be seen or touched — they must be felt with the heart.", authorKo:"헬렌 켈러", authorEn:"Helen Keller", category:"사랑" },
+    { ko:"두려움을 느끼되, 어쨌든 해라.", en:"Feel the fear and do it anyway.", authorKo:"수전 제퍼스", authorEn:"Susan Jeffers", category:"용기" },
+    { ko:"용기란 두려움이 없는 것이 아니라, 두려움보다 더 중요한 것이 있다고 판단하는 것이다.", en:"Courage is not the absence of fear, but the judgment that something else is more important than fear.", authorKo:"앰브로즈 레드문", authorEn:"Ambrose Redmoon", category:"용기" },
+    { ko:"당신이 할 수 있다고 믿든, 할 수 없다고 믿든, 당신이 옳다.", en:"Whether you think you can, or you think you can't — you're right.", authorKo:"헨리 포드", authorEn:"Henry Ford", category:"용기" },
+    { ko:"세상에서 가장 용감한 행동은 스스로 생각하고, 그것을 소리 내어 말하는 것이다.", en:"The bravest act is to think for yourself. Aloud.", authorKo:"코코 샤넬", authorEn:"Coco Chanel", category:"용기" },
+    { ko:"어둠 속에서만 별을 볼 수 있다.", en:"Only in the darkness can you see the stars.", authorKo:"마틴 루터 킹 주니어", authorEn:"Martin Luther King Jr.", category:"용기" },
+];
+
+let currentIndex = 0;
+let currentFilter = 'all';
+let filtered = [...quotes];
+
+function getInitial(name) {
+    return name.trim().charAt(0);
+}
+
+function showQuote() {
+    const card = document.getElementById('quoteCard');
+    card.classList.add('fade');
+    setTimeout(() => {
+        const q = filtered[currentIndex];
+        document.getElementById('categoryBadge').textContent = q.category;
+        document.getElementById('quoteKo').textContent = q.ko;
+        document.getElementById('quoteEn').textContent = `"${q.en}"`;
+        document.getElementById('authorKo').textContent = q.authorKo;
+        document.getElementById('authorEn').textContent = q.authorEn;
+        document.getElementById('authorAvatar').textContent = getInitial(q.authorKo);
+        document.getElementById('counter').textContent = `${currentIndex + 1} / ${filtered.length}`;
+        card.classList.remove('fade');
+    }, 200);
+}
+
+function applyFilter(cat) {
+    currentFilter = cat;
+    filtered = cat === 'all' ? [...quotes] : quotes.filter(q => q.category === cat);
+    currentIndex = 0;
+    showQuote();
+    renderList();
+}
+
+function renderList() {
+    document.getElementById('listView').innerHTML = filtered.map(q => `
+        <div class="list-item">
+            <div class="list-ko">${q.ko}</div>
+            <div class="list-en">"${q.en}"</div>
+            <div class="list-item-footer">
+                <span class="badge">${q.category}</span>
+                <span class="author">— ${q.authorKo} · ${q.authorEn}</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Filter buttons
+document.getElementById('filterBar').addEventListener('click', e => {
+    const btn = e.target.closest('[data-filter]');
+    if (!btn) return;
+    document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    applyFilter(btn.dataset.filter);
+});
+
+// View toggle
+document.querySelectorAll('[data-view]').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-view]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const isCard = btn.dataset.view === 'card';
+        document.getElementById('cardView').style.display = isCard ? '' : 'none';
+        const lv = document.getElementById('listView');
+        isCard ? lv.classList.remove('visible') : lv.classList.add('visible');
+    });
+});
+
+// Navigation
+document.getElementById('prevBtn').addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + filtered.length) % filtered.length;
+    showQuote();
+});
+
+document.getElementById('nextBtn').addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % filtered.length;
+    showQuote();
+});
+
+document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % filtered.length; showQuote(); }
+    if (e.key === 'ArrowLeft')  { currentIndex = (currentIndex - 1 + filtered.length) % filtered.length; showQuote(); }
+});
+
+showQuote();
+renderList();
+</script>
+
+</body>
+</html>
